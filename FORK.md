@@ -23,6 +23,13 @@
 * `todoagenda-next-sidebyside-<sha>.apk` — application id `org.andstatus.todoagenda.next`, ставится
   рядом с официальной версией; виджеты у него свои.
 
+На ColorOS стриминговая установка (`adb install`, по умолчанию) возвращает
+`Failure [-99]` — установку перехватывает `com.oplus.appdetail`. Работает:
+
+```bash
+adb install --no-streaming -r -t todoagenda-next-sidebyside-<sha>.apk
+```
+
 Официальная версия подписана другим ключом, поэтому поверх неё debug-сборка не устанавливается:
 нужно сначала удалить приложение (настройки виджетов при этом теряются) либо использовать
 side-by-side сборку.

@@ -63,6 +63,14 @@ jobs:
           path: "todoagenda-next*.apk"
           retention-days: 30
 
+      - name: Remove the assets of the previous build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/next'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view next-build --json assets --jq '.assets[].name' 2>/dev/null \
+            | xargs -r -I{} gh release delete-asset next-build {} -y || true
+
       - name: Publish the rolling pre-release
         if: github.event_name == 'push' && github.ref == 'refs/heads/next'
         uses: softprops/action-gh-release@v2

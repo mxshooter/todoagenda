@@ -26,14 +26,13 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      # compileSdk 37 is still in the canary channel of the SDK repository
+      # compileSdk 37 is still in the canary channel of the SDK repository.
+      # The Android SDK and cmdline-tools are preinstalled on the runner.
       - name: Install SDK 37
         run: |
           yes | sdkmanager --licenses > /dev/null || true
           sdkmanager --channel=3 "platforms;android-37.0" "build-tools;37.0.0"
+          sdkmanager --list_installed | grep -E "platforms|build-tools"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4

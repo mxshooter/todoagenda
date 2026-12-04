@@ -30,9 +30,10 @@ jobs:
       # The Android SDK and cmdline-tools are preinstalled on the runner.
       - name: Install SDK 37
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager --channel=3 "platforms;android-37.0" "build-tools;37.0.0"
-          sdkmanager --list_installed | grep -E "platforms|build-tools"
+          sdkmanager_bin=$(ls -d "${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"/cmdline-tools/*/bin/sdkmanager | head -1)
+          yes | "$sdkmanager_bin" --licenses > /dev/null || true
+          "$sdkmanager_bin" --channel=3 "platforms;android-37.0" "build-tools;37.0.0"
+          ls "${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}/platforms"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4

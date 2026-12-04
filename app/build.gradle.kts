@@ -41,6 +41,12 @@ android {
         buildConfigField("String", "ORG_TASKS_AUTHORITY", "\"org.tasks\"")
     }
 
+    // Fork only: build an APK with another application id, so it can be installed
+    // next to the official build: ./gradlew assembleDebug -PtodoagendaAppIdSuffix=.next
+    providers.gradleProperty("todoagendaAppIdSuffix").orNull?.let { suffix ->
+        defaultConfig.applicationIdSuffix = suffix
+    }
+
     buildTypes {
         getByName("release") {
             isMinifyEnabled = false
